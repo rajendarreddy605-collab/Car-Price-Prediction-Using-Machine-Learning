@@ -1,0 +1,223 @@
+README.md – Car Price Prediction Using Machine Learning
+🚗 Car Price Prediction Using Machine Learning
+📌 Project Overview
+
+Car Price Prediction is a Machine Learning project that predicts the selling price of used cars based on various features such as manufacturing year, fuel type, kilometers driven, transmission type, and ownership details.
+
+The objective of this project is to build a regression model capable of accurately estimating a car's market value. This project demonstrates the complete Machine Learning workflow including data preprocessing, exploratory data analysis, feature engineering, model training, evaluation, and visualization.
+
+Dataset used: Car Price Prediction (Used Cars) from Kaggle. The dataset contains information about used cars including their selling prices and specifications.
+
+🎯 Objectives
+Understand factors affecting car prices.
+Perform data cleaning and preprocessing.
+Conduct Exploratory Data Analysis (EDA).
+Apply Feature Engineering techniques.
+Train Machine Learning regression models.
+Evaluate model performance using standard metrics.
+Visualize important insights and trends.
+📂 Dataset Description
+
+The dataset contains 301 records and 9 features.
+
+Feature	Description
+Car_Name	Name of the car
+Year	Manufacturing Year
+Selling_Price	Selling Price (Target Variable)
+Present_Price	Current Showroom Price
+Kms_Driven	Kilometers Driven
+Fuel_Type	Petrol/Diesel/CNG
+Seller_Type	Dealer/Individual
+Transmission	Manual/Automatic
+Owner	Number of Previous Owners
+
+Dataset Source: Kaggle Used Car Price Prediction Dataset.
+
+🛠️ Technologies Used
+Programming Language
+Python
+Libraries
+Pandas
+NumPy
+Matplotlib
+Seaborn
+Scikit-Learn
+Development Environment
+Jupyter Notebook
+VS Code
+📊 Exploratory Data Analysis
+
+The following analyses were performed:
+
+Selling Price Distribution
+Most cars are priced below ₹10 Lakhs.
+Few luxury cars have significantly higher prices.
+Fuel Type Analysis
+Petrol cars dominate the dataset.
+Diesel cars have higher resale values in many cases.
+Transmission Analysis
+Manual transmission vehicles are more common.
+Automatic vehicles generally have higher selling prices.
+Car Age Analysis
+Older vehicles tend to have lower resale values.
+Correlation Analysis
+
+A heatmap was generated to identify relationships among variables.
+
+⚙️ Data Preprocessing
+Missing Value Check
+df.isnull().sum()
+
+No missing values were found.
+
+Duplicate Removal
+df.drop_duplicates(inplace=True)
+Feature Engineering
+
+Created a new feature:
+
+df['Car_Age'] = 2026 - df['Year']
+
+Removed:
+
+df.drop('Year',axis=1,inplace=True)
+Encoding Categorical Features
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+
+df['Fuel_Type']=le.fit_transform(df['Fuel_Type'])
+df['Seller_Type']=le.fit_transform(df['Seller_Type'])
+df['Transmission']=le.fit_transform(df['Transmission'])
+🤖 Machine Learning Model
+Model Used
+
+Random Forest Regressor
+
+Why Random Forest?
+Handles nonlinear relationships
+High prediction accuracy
+Less prone to overfitting
+Works well on tabular datasets
+🔥 Model Training
+from sklearn.ensemble import RandomForestRegressor
+
+model = RandomForestRegressor(
+    n_estimators=100,
+    random_state=42
+)
+
+model.fit(X_train,y_train)
+📈 Model Evaluation
+
+The following metrics were used:
+
+Mean Absolute Error (MAE)
+mean_absolute_error(y_test,y_pred)
+Mean Squared Error (MSE)
+mean_squared_error(y_test,y_pred)
+Root Mean Squared Error (RMSE)
+np.sqrt(mean_squared_error(y_test,y_pred))
+R² Score
+r2_score(y_test,y_pred)
+Sample Results
+Metric	Value
+MAE	0.73
+RMSE	1.11
+R² Score	0.94
+📉 Visualizations Included
+1. Correlation Heatmap
+
+Purpose:
+
+Identify relationships between variables.
+2. Selling Price Distribution
+
+Purpose:
+
+Understand price spread.
+3. Car Age vs Selling Price
+
+Purpose:
+
+Analyze depreciation trends.
+4. Actual vs Predicted Prices
+
+Purpose:
+
+Evaluate prediction accuracy.
+📋 Project Structure
+Car-Price-Prediction/
+│
+├── Dataset/
+│   └── car data.csv
+│
+├── Images/
+│   ├── correlation_heatmap.png
+│   ├── price_distribution.png
+│   ├── age_vs_price.png
+│   └── actual_vs_predicted.png
+│
+├── Notebook/
+│   └── Car_Price_Prediction.ipynb
+│
+├── car_price_prediction.py
+│
+├── requirements.txt
+│
+└── README.md
+🚀 How to Run the Project
+Clone Repository
+git clone https://github.com/yourusername/Car-Price-Prediction.git
+Install Dependencies
+pip install -r requirements.txt
+Run Notebook
+jupyter notebook
+
+Open:
+
+Car_Price_Prediction.ipynb
+💡 Key Insights
+Present Price has the strongest influence on Selling Price.
+Car Age negatively affects resale value.
+Diesel cars often retain value better than petrol cars.
+Cars with fewer kilometers driven have higher prices.
+Automatic cars generally command premium prices.
+🌍 Real-World Applications
+Car Dealerships
+
+Estimate fair resale values.
+
+Insurance Companies
+
+Calculate depreciation costs.
+
+Banks
+
+Assess vehicle loan collateral values.
+
+Online Car Marketplaces
+
+Provide automated pricing recommendations.
+
+Customers
+
+Compare vehicle prices before buying or selling.
+
+📚 Future Enhancements
+Deploy model using Flask or Streamlit.
+Integrate live car market data.
+Use XGBoost and Gradient Boosting models.
+Create a web application for real-time predictions.
+Hyperparameter tuning for better accuracy.
+🏆 Conclusion
+
+This project successfully predicts used car prices using Machine Learning techniques. Through data preprocessing, feature engineering, visualization, and model training, the Random Forest Regressor achieved high prediction accuracy. The project demonstrates how Machine Learning can be used in real-world pricing systems and automotive analytics.
+
+Author
+
+R Rajender Reddy
+B.Tech Data Science
+Aspiring Data Analyst
+Skills: Python, SQL, Power BI, Tableau, Machine Learning
+
